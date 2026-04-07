@@ -2,8 +2,7 @@ import { StyleSheet, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform 
 import MessageBubble from './MessageBubble';
 import InputBar from './InputBar';
 
-
-export default function({scrollToBottom, scrollViewRef, sendMessage, styles, messages, setInputBarText, inputBarText}){
+export default function({scrollToBottom, scrollViewRef, sendMessage, styles, messages, setInputBarText, inputBarText, isTyping}){
     return(
         <>
         <ScrollView 
@@ -18,6 +17,14 @@ export default function({scrollToBottom, scrollViewRef, sendMessage, styles, mes
               text={msg.text} 
             />
           ))}
+
+          {/* NEW: This shows the AI is thinking while we wait for the delay */}
+          {isTyping && (
+            <MessageBubble 
+              direction="left" 
+              text="..." 
+            />
+          )}
         </ScrollView>
 
         <InputBar 
